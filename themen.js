@@ -423,5 +423,341 @@ const THEMEN = [
   "fragen": [
    "USB-Stecker"
   ]
+ },
+ {
+  "id": "ct-pruefung",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Prüfung und Überblick",
+  "folien": [
+   "folien/ct-pruefung/01.jpg",
+   "folien/ct-pruefung/02.jpg",
+   "folien/ct-pruefung/03.jpg",
+   "folien/ct-pruefung/04.jpg",
+   "folien/ct-pruefung/05.jpg"
+  ],
+  "fragen": [
+   "CT Prüfung"
+  ]
+ },
+ {
+  "id": "ct-zahlen",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Zahlensysteme und Datentypen",
+  "folien": [
+   "folien/ct-zahlen/01.jpg",
+   "folien/ct-zahlen/02.jpg",
+   "folien/ct-zahlen/03.jpg",
+   "folien/ct-zahlen/04.jpg",
+   "folien/ct-zahlen/05.jpg",
+   "folien/ct-zahlen/06.jpg",
+   "folien/ct-zahlen/07.jpg"
+  ],
+  "fragen": [
+   "CT Zahlensysteme"
+  ]
+ },
+ {
+  "id": "ct-daten",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Daten und Informationen",
+  "folien": [
+   "folien/ct-daten/01.jpg",
+   "folien/ct-daten/02.jpg",
+   "folien/ct-daten/03.jpg",
+   "folien/ct-daten/04.jpg",
+   "folien/ct-daten/05.jpg",
+   "folien/ct-daten/06.jpg",
+   "folien/ct-daten/07.jpg"
+  ],
+  "fragen": [
+   "CT Daten"
+  ]
+ },
+ {
+  "id": "ct-computer",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Arten von Computern",
+  "folien": [
+   "folien/ct-computer/01.jpg",
+   "folien/ct-computer/02.jpg",
+   "folien/ct-computer/03.jpg",
+   "folien/ct-computer/04.jpg",
+   "folien/ct-computer/05.jpg",
+   "folien/ct-computer/06.jpg",
+   "folien/ct-computer/07.jpg",
+   "folien/ct-computer/08.jpg",
+   "folien/ct-computer/09.jpg",
+   "folien/ct-computer/10.jpg",
+   "folien/ct-computer/11.jpg",
+   "folien/ct-computer/12.jpg",
+   "folien/ct-computer/13.jpg",
+   "folien/ct-computer/14.jpg",
+   "folien/ct-computer/15.jpg",
+   "folien/ct-computer/16.jpg",
+   "folien/ct-computer/17.jpg"
+  ],
+  "fragen": [
+   "CT Computerarten"
+  ]
+ },
+ {
+  "id": "ct-geraete",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Geräte und Peripherie",
+  "folien": [
+   "folien/ct-geraete/01.jpg",
+   "folien/ct-geraete/02.jpg",
+   "folien/ct-geraete/03.jpg",
+   "folien/ct-geraete/04.jpg",
+   "folien/ct-geraete/05.jpg",
+   "folien/ct-geraete/06.jpg",
+   "folien/ct-geraete/07.jpg",
+   "folien/ct-geraete/08.jpg",
+   "folien/ct-geraete/09.jpg"
+  ],
+  "fragen": [
+   "CT Geräte"
+  ]
+ },
+ {
+  "id": "ct-netzwerk",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Netzwerk-Grundlagen",
+  "folien": [
+   "folien/ct-netzwerk/01.jpg",
+   "folien/ct-netzwerk/02.jpg",
+   "folien/ct-netzwerk/03.jpg",
+   "folien/ct-netzwerk/04.jpg",
+   "folien/ct-netzwerk/05.jpg",
+   "folien/ct-netzwerk/06.jpg",
+   "folien/ct-netzwerk/07.jpg",
+   "folien/ct-netzwerk/08.jpg",
+   "folien/ct-netzwerk/09.jpg",
+   "folien/ct-netzwerk/10.jpg"
+  ],
+  "fragen": [
+   "CT Netzwerk"
+  ]
+ },
+ {
+  "id": "ct-netzumsetzen",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Netzwerke umsetzen",
+  "folien": [
+   "folien/ct-netzumsetzen/01.jpg",
+   "folien/ct-netzumsetzen/02.jpg",
+   "folien/ct-netzumsetzen/03.jpg",
+   "folien/ct-netzumsetzen/04.jpg",
+   "folien/ct-netzumsetzen/05.jpg",
+   "folien/ct-netzumsetzen/06.jpg",
+   "folien/ct-netzumsetzen/07.jpg",
+   "folien/ct-netzumsetzen/08.jpg"
+  ],
+  "fragen": [
+   "CT Netzwerke umsetzen"
+  ]
+ },
+ {
+  "id": "ct-bs",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Betriebssysteme",
+  "folien": [
+   "folien/ct-bs/01.jpg",
+   "folien/ct-bs/02.jpg",
+   "folien/ct-bs/03.jpg",
+   "folien/ct-bs/04.jpg",
+   "folien/ct-bs/05.jpg",
+   "folien/ct-bs/06.jpg",
+   "folien/ct-bs/07.jpg",
+   "folien/ct-bs/08.jpg",
+   "folien/ct-bs/09.jpg",
+   "folien/ct-bs/10.jpg",
+   "folien/ct-bs/11.jpg",
+   "folien/ct-bs/12.jpg",
+   "folien/ct-bs/13.jpg",
+   "folien/ct-bs/14.jpg"
+  ],
+  "fragen": [
+   "CT Betriebssysteme"
+  ]
+ },
+ {
+  "id": "ct-dateisysteme",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Dateisysteme",
+  "folien": [
+   "folien/ct-dateisysteme/01.jpg",
+   "folien/ct-dateisysteme/02.jpg",
+   "folien/ct-dateisysteme/03.jpg",
+   "folien/ct-dateisysteme/04.jpg",
+   "folien/ct-dateisysteme/05.jpg",
+   "folien/ct-dateisysteme/06.jpg",
+   "folien/ct-dateisysteme/07.jpg",
+   "folien/ct-dateisysteme/08.jpg",
+   "folien/ct-dateisysteme/09.jpg",
+   "folien/ct-dateisysteme/10.jpg",
+   "folien/ct-dateisysteme/11.jpg"
+  ],
+  "fragen": [
+   "CT Dateisysteme"
+  ]
+ },
+ {
+  "id": "ct-anwendungen",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Anwendungssoftware",
+  "folien": [
+   "folien/ct-anwendungen/01.jpg",
+   "folien/ct-anwendungen/02.jpg",
+   "folien/ct-anwendungen/03.jpg",
+   "folien/ct-anwendungen/04.jpg",
+   "folien/ct-anwendungen/05.jpg",
+   "folien/ct-anwendungen/06.jpg",
+   "folien/ct-anwendungen/07.jpg"
+  ],
+  "fragen": [
+   "CT Anwendungen"
+  ]
+ },
+ {
+  "id": "ct-internet",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Surfen im Internet",
+  "folien": [
+   "folien/ct-internet/01.jpg",
+   "folien/ct-internet/02.jpg",
+   "folien/ct-internet/03.jpg",
+   "folien/ct-internet/04.jpg",
+   "folien/ct-internet/05.jpg",
+   "folien/ct-internet/06.jpg",
+   "folien/ct-internet/07.jpg"
+  ],
+  "fragen": [
+   "CT Internet"
+  ]
+ },
+ {
+  "id": "ct-fehler",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Methodik der Fehlerbehebung",
+  "folien": [
+   "folien/ct-fehler/01.jpg",
+   "folien/ct-fehler/02.jpg",
+   "folien/ct-fehler/03.jpg",
+   "folien/ct-fehler/04.jpg",
+   "folien/ct-fehler/05.jpg",
+   "folien/ct-fehler/06.jpg",
+   "folien/ct-fehler/07.jpg",
+   "folien/ct-fehler/08.jpg",
+   "folien/ct-fehler/09.jpg",
+   "folien/ct-fehler/10.jpg",
+   "folien/ct-fehler/11.jpg",
+   "folien/ct-fehler/12.jpg"
+  ],
+  "fragen": [
+   "CT Fehlerbehebung"
+  ]
+ },
+ {
+  "id": "ct-software",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Softwareentwicklung",
+  "folien": [
+   "folien/ct-software/01.jpg",
+   "folien/ct-software/02.jpg",
+   "folien/ct-software/03.jpg",
+   "folien/ct-software/04.jpg",
+   "folien/ct-software/05.jpg",
+   "folien/ct-software/06.jpg",
+   "folien/ct-software/07.jpg"
+  ],
+  "fragen": [
+   "CT Softwareentwicklung"
+  ]
+ },
+ {
+  "id": "ct-db",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Datenbanken",
+  "folien": [
+   "folien/ct-db/01.jpg",
+   "folien/ct-db/02.jpg",
+   "folien/ct-db/03.jpg",
+   "folien/ct-db/04.jpg",
+   "folien/ct-db/05.jpg",
+   "folien/ct-db/06.jpg",
+   "folien/ct-db/07.jpg"
+  ],
+  "fragen": [
+   "CT Datenbanken"
+  ]
+ },
+ {
+  "id": "ct-sicherheit",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Grundlagen der Cybersicherheit",
+  "folien": [
+   "folien/ct-sicherheit/01.jpg",
+   "folien/ct-sicherheit/02.jpg",
+   "folien/ct-sicherheit/03.jpg",
+   "folien/ct-sicherheit/04.jpg",
+   "folien/ct-sicherheit/05.jpg",
+   "folien/ct-sicherheit/06.jpg",
+   "folien/ct-sicherheit/07.jpg",
+   "folien/ct-sicherheit/08.jpg",
+   "folien/ct-sicherheit/09.jpg"
+  ],
+  "fragen": [
+   "CT Sicherheit"
+  ]
+ },
+ {
+  "id": "ct-aaa",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "AAA in der Cybersicherheit",
+  "folien": [
+   "folien/ct-aaa/01.jpg",
+   "folien/ct-aaa/02.jpg",
+   "folien/ct-aaa/03.jpg",
+   "folien/ct-aaa/04.jpg",
+   "folien/ct-aaa/05.jpg",
+   "folien/ct-aaa/06.jpg",
+   "folien/ct-aaa/07.jpg",
+   "folien/ct-aaa/08.jpg",
+   "folien/ct-aaa/09.jpg"
+  ],
+  "fragen": [
+   "CT AAA"
+  ]
+ },
+ {
+  "id": "ct-absichern",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Geräte absichern",
+  "folien": [
+   "folien/ct-absichern/01.jpg",
+   "folien/ct-absichern/02.jpg",
+   "folien/ct-absichern/03.jpg",
+   "folien/ct-absichern/04.jpg",
+   "folien/ct-absichern/05.jpg"
+  ],
+  "fragen": [
+   "CT Geräte absichern"
+  ]
+ },
+ {
+  "id": "ct-verhalten",
+  "gruppe": "CompTIA IT Grundlagen",
+  "titel": "Sicheres Verhalten",
+  "folien": [
+   "folien/ct-verhalten/01.jpg",
+   "folien/ct-verhalten/02.jpg",
+   "folien/ct-verhalten/03.jpg",
+   "folien/ct-verhalten/04.jpg",
+   "folien/ct-verhalten/05.jpg"
+  ],
+  "fragen": [
+   "CT Sicheres Verhalten"
+  ]
  }
 ];
