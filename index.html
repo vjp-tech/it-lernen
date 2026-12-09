@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morgen-Training · IT für Senioren</title>
+<title>Morgen-Training</title>
 <style>
   :root {
     --bg: #f5ede3;
@@ -34,7 +34,7 @@
   h1 { margin: 4px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 32px; line-height: 1.2; }
   h2 { margin: 0 0 6px; font-family: Georgia, "Times New Roman", serif; font-size: 26px; line-height: 1.25; }
   .status {
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
     margin: 14px 0 8px; font-size: 15px; color: var(--muted);
   }
   .balken { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin-bottom: 18px; }
@@ -50,7 +50,8 @@
   .klein { margin: 0; font-size: 15px; color: var(--muted); }
   .frage { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.4; }
   .antwort { margin-top: 20px; padding-top: 18px; border-top: 2px dashed var(--line); }
-  .antwort p { margin: 0; }
+  .antwort p { margin: 0 0 8px; }
+  .antwort p:last-child { margin-bottom: 0; }
   .knoepfe { display: flex; gap: 12px; margin-top: 22px; }
   .knoepfe.spalte { flex-direction: column; }
   button {
@@ -71,6 +72,17 @@
     color: var(--muted); font-size: 15px; font-weight: 500; text-decoration: underline;
   }
 
+  /* Startseite */
+  .tagesziel { margin-bottom: 18px; }
+  .tagesziel .balken { margin: 10px 0 0; }
+  .kachel {
+    display: block; width: 100%; margin-bottom: 12px; padding: 20px 22px; text-align: left;
+    background: var(--card); border: 0; border-radius: 16px; box-shadow: 0 2px 10px rgba(34, 26, 16, 0.07);
+  }
+  .kachel:hover { background: #fffaf4; }
+  .kachel strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 24px; }
+  .kachel span { display: block; font-size: 15px; font-weight: 400; color: var(--muted); }
+
   /* Folien */
   .folie {
     background: var(--card); border-radius: 12px; overflow: hidden;
@@ -89,6 +101,21 @@
   .thema-zeile:hover { background: #fffaf4; }
   .thema-zeile small { color: var(--muted); font-weight: 400; font-size: 14px; white-space: nowrap; }
   .erledigt { color: var(--ok); }
+
+  /* Übungen */
+  .eingabe {
+    width: 100%; margin-top: 18px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px;
+    font: inherit; font-size: 20px; background: #fffdf9;
+  }
+  textarea.eingabe { min-height: 110px; resize: vertical; }
+  .eingabe:focus { outline: none; border-color: var(--accent); }
+  .wahl { flex: none; width: 100%; margin-bottom: 10px; }
+  .wahl.richtig { background: var(--ok); color: #fff; border-color: var(--ok); opacity: 1; }
+  .wahl.falsch { background: var(--again); color: #fff; border-color: var(--again); opacity: 1; }
+  .urteil { font-weight: 700; }
+  .urteil.ja { color: var(--ok); }
+  .urteil.nein { color: var(--again); }
+  .hinweis { color: var(--muted); font-weight: 400; }
 
   .liste { margin: 16px 0 0; padding-left: 20px; color: var(--muted); font-size: 16px; }
   .liste li { margin-bottom: 6px; }
@@ -109,21 +136,25 @@
   </div>
   <div class="balken" id="balken"><div id="fortschritt"></div></div>
 
-  <!-- 1. Start: Thema des Tages -->
-  <section class="karte" id="start" hidden>
-    <span class="etikett">Thema des Tages</span>
-    <h2 id="start-titel"></h2>
-    <p class="klein" id="start-info"></p>
-    <div class="knoepfe spalte">
-      <button class="btn-haupt" id="start-los">Folien ansehen</button>
-      <button class="btn-leise" id="start-wahl">Anderes Thema wählen</button>
+  <!-- 1. Startseite: Lernbereich wählen -->
+  <section id="start" hidden>
+    <div class="karte tagesziel">
+      <span class="etikett">Heute</span>
+      <p id="ziel-text" style="margin:0"></p>
+      <div class="balken"><div id="ziel-balken"></div></div>
     </div>
+    <div id="bereich-kacheln"></div>
   </section>
 
-  <!-- 2. Themenliste -->
-  <section id="auswahl" hidden>
-    <h2>Thema wählen</h2>
+  <!-- 2. Lernbereich: Lerneinheit oder Thema wählen -->
+  <section id="bereich" hidden>
+    <h2 id="bereich-titel"></h2>
+    <div class="knoepfe spalte">
+      <button class="btn-haupt" id="einheit-los">Lerneinheit starten</button>
+    </div>
+    <p class="klein" id="einheit-info" style="margin-top:8px"></p>
     <div id="auswahl-liste"></div>
+    <button class="link" id="bereich-zurueck">Zurück zur Startseite</button>
   </section>
 
   <!-- 3. Folien -->
@@ -136,11 +167,14 @@
     <button class="link" id="folie-ueberspringen">Folien überspringen, gleich zu den Fragen</button>
   </section>
 
-  <!-- 4. Karteikarte -->
+  <!-- 4. Karteikarte / Übung -->
   <section class="karte" id="karte" hidden>
     <span class="etikett" id="thema"></span>
     <p class="frage" id="frage"></p>
-    <div class="antwort" id="antwort" hidden><p id="antworttext"></p></div>
+    <input class="eingabe" id="eingabe" autocomplete="off" autocapitalize="off" spellcheck="false" hidden>
+    <textarea class="eingabe" id="eingabe-lang" spellcheck="false" hidden></textarea>
+    <div id="wahl-box" style="margin-top:18px" hidden></div>
+    <div class="antwort" id="antwort" hidden></div>
     <div class="knoepfe" id="knoepfe-zeigen">
       <button class="btn-zeigen" id="zeigen">Antwort zeigen</button>
     </div>
@@ -148,17 +182,33 @@
       <button class="btn-nochmal" id="nochmal">Nicht gewusst</button>
       <button class="btn-haupt" id="gewusst">Gewusst</button>
     </div>
+    <div class="knoepfe" id="knoepfe-weiter" hidden>
+      <button class="btn-haupt" id="weiter">Weiter</button>
+    </div>
   </section>
 
-  <!-- 5. Auswertung -->
+  <!-- 5. Auswertung eines Themas -->
   <section class="karte" id="ende" hidden>
+    <span class="etikett" id="ende-etikett"></span>
     <h2 id="ende-titel"></h2>
     <p id="ende-text"></p>
     <ul class="liste" id="ende-liste"></ul>
     <div class="knoepfe spalte">
-      <button class="btn-nochmal" id="wiederholen">Nicht gewusste wiederholen</button>
+      <button class="btn-haupt" id="ende-weiter">Weiter</button>
+      <button class="btn-nochmal" id="wiederholen">Falsche wiederholen</button>
       <button class="btn-leise" id="folien-nochmal">Folien nochmal ansehen</button>
-      <button class="btn-haupt" id="anderes">Anderes Thema</button>
+      <button class="btn-leise" id="ende-liste-knopf">Anderes Thema</button>
+    </div>
+  </section>
+
+  <!-- 6. Lerneinheit fertig -->
+  <section class="karte" id="fertig" hidden>
+    <span class="etikett">Lerneinheit fertig</span>
+    <h2 id="fertig-titel"></h2>
+    <p id="fertig-text"></p>
+    <div class="knoepfe spalte">
+      <button class="btn-haupt" id="naechste">Nächste Lerneinheit</button>
+      <button class="btn-leise" id="fertig-start">Zur Startseite</button>
     </div>
   </section>
 
@@ -167,165 +217,260 @@
 
 <script src="themen.js"></script>
 <script src="fragen.js"></script>
+<script src="themen-grammatik.js"></script>
+<script src="fragen-grammatik.js"></script>
+<script src="grammatik-uebungen.js"></script>
 <script>
   // ── Einstellungen ──
-  var MAX_FRAGEN = 10;
-  var SPEICHER = "morgen-training-v2";
+  var MAX_FRAGEN = 10;          // Karteikarten pro Thema
+  var MAX_UEBUNGEN = 15;        // Grammatikübungen pro Einheit
+  var TAGESZIEL = 25;           // Minuten pro Tag
+  var LEERLAUF = 5 * 60;        // so lange ohne Klick zählt noch als Lernzeit (Sekunden)
+  var SPEICHER = "morgen-training-v3";
+  var BEREICHE = [
+    { name: "IT", text: "Smartphone, Android, WhatsApp, CompTIA" },
+    { name: "Grammatik", text: "Belles Lettres und Grammatik üben" }
+  ];
+
+  // Jedes Thema gehört zu einem Bereich; ohne Angabe ist es „IT“.
+  THEMEN.forEach(function (t) { if (!t.bereich) t.bereich = "IT"; });
+  var UEBUNGEN = (typeof GRAMMATIK !== "undefined") ? GRAMMATIK : [];
 
   // ── Hilfsfunktionen ──
   function tagSchluessel(d) {
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
-  function zufall(startwert) {
-    var a = startwert >>> 0;
-    return function () {
-      a = (a + 0x6D2B79F5) >>> 0;
-      var t = a;
-      t = Math.imul(t ^ (t >>> 15), t | 1);
-      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-  function mischen(liste, rnd) {
+  function mischen(liste) {
     var a = liste.slice();
     for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(rnd() * (i + 1));
+      var j = Math.floor(Math.random() * (i + 1));
       var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
     }
     return a;
   }
   function laden() {
-    try { return JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) { return {}; }
+    try {
+      var s = JSON.parse(localStorage.getItem(SPEICHER));
+      if (s) return s;
+      var alt = JSON.parse(localStorage.getItem("morgen-training-v2")) || {};   // bisherigen Fortschritt übernehmen
+      return { erledigt: alt.erledigt || {}, serie: alt.serie, serieTag: alt.serieTag };
+    } catch (e) { return {}; }
   }
   function sichern() {
     try { localStorage.setItem(SPEICHER, JSON.stringify(stand)); } catch (e) {}
   }
   function themaVon(id) {
     for (var i = 0; i < THEMEN.length; i++) if (THEMEN[i].id === id) return THEMEN[i];
-    return THEMEN[0];
+    return null;
+  }
+  function uebungVon(id) {
+    for (var i = 0; i < UEBUNGEN.length; i++) if (UEBUNGEN[i].id === id) return UEBUNGEN[i];
+    return null;
   }
   function fragenZu(thema) {
     var nr = [];
     FRAGEN.forEach(function (f, i) { if (thema.fragen.indexOf(f.t) !== -1) nr.push(i); });
     return nr;
   }
+  function themenIm(bereich) { return THEMEN.filter(function (t) { return t.bereich === bereich; }); }
+  function uebungenIm(bereich) { return bereich === "Grammatik" ? UEBUNGEN : []; }
+  function vereinfachen(s) {
+    return String(s).toLowerCase().replace(/[„“"'.,;:!?()]/g, "").replace(/\s+/g, " ").trim();
+  }
+  // Zufällig wählen, aber bevorzugt, was am längsten nicht dran war (nie Gemachtes zuerst)
+  function auswaehlen(liste) {
+    if (!liste.length) return null;
+    var sortiert = mischen(liste).sort(function (a, b) {
+      return (stand.erledigt[a.id] || "").localeCompare(stand.erledigt[b.id] || "");
+    });
+    return sortiert[0];
+  }
 
   // ── Stand ──
   var heute = tagSchluessel(new Date());
   var stand = laden();
-  stand.erledigt = stand.erledigt || {};   // Thema-ID → Datum
+  stand.erledigt = stand.erledigt || {};    // Thema- oder Übungs-ID → Datum
+  stand.sekunden = stand.sekunden || {};    // Datum → Lernzeit in Sekunden
+  stand.sekunden[heute] = stand.sekunden[heute] || 0;
 
-  if (stand.tag !== heute) {
-    // Thema des Tages: zufällig, aber lieber eines, das länger nicht dran war
-    var rnd = zufall(parseInt(heute.replace(/-/g, ""), 10));
-    var sortiert = mischen(THEMEN, rnd).sort(function (a, b) {
-      return (stand.erledigt[a.id] || "").localeCompare(stand.erledigt[b.id] || "");
-    });
-    stand.tag = heute;
-    stand.tagesthema = sortiert[0].id;
-    stand.thema = stand.tagesthema;
-    stand.phase = "start";
-    stand.folie = 0;
-    stand.runde = [];
-    stand.pos = 0;
-    stand.ergebnis = [];
+  // aktueller Schritt: { art: "thema" | "uebung", id }
+  // stand.lauf: { bereich, einheit: true/false, schritte: [...], idx }
+
+  // ── Lernzeit messen ──
+  var letzteAktion = Date.now();
+  ["click", "keydown", "touchstart", "scroll"].forEach(function (ev) {
+    document.addEventListener(ev, function () { letzteAktion = Date.now(); }, { passive: true });
+  });
+  setInterval(function () {
+    var lernt = ["folien", "karte", "ende"].indexOf(stand.phase) !== -1;
+    if (lernt && document.visibilityState === "visible" && (Date.now() - letzteAktion) < LEERLAUF * 1000) {
+      var t = tagSchluessel(new Date());
+      stand.sekunden[t] = (stand.sekunden[t] || 0) + 5;
+      if (stand.sekunden[t] >= TAGESZIEL * 60 && stand.serieTag !== t) serieZaehlen(t);
+      sichern();
+    }
+  }, 5000);
+
+  function minutenHeute() { return Math.floor((stand.sekunden[tagSchluessel(new Date())] || 0) / 60); }
+
+  function serieZaehlen(t) {
+    var g = new Date(); g.setDate(g.getDate() - 1);
+    stand.serie = (stand.serieTag === tagSchluessel(g)) ? (stand.serie || 0) + 1 : 1;
+    stand.serieTag = t;
   }
 
   // ── Anzeige ──
   var el = function (id) { return document.getElementById(id); };
-  var bereiche = ["start", "auswahl", "folien", "karte", "ende"];
+  var ansichten = ["start", "bereich", "folien", "karte", "ende", "fertig"];
 
   function zeige(name) {
-    bereiche.forEach(function (b) { el(b).hidden = (b !== name); });
+    ansichten.forEach(function (b) { el(b).hidden = (b !== name); });
     var mitStatus = (name === "folien" || name === "karte" || name === "ende");
-    el("statuszeile").hidden = !mitStatus && name !== "start";
+    el("statuszeile").hidden = !mitStatus;
     el("balken").hidden = !mitStatus;
     stand.phase = name;
     sichern();
     window.scrollTo(0, 0);
   }
-
   function serieAnzeigen() {
     var s = stand.serie || 0;
-    el("serie").textContent = s > 0 ? s + (s === 1 ? " Tag" : " Tage") + " in Folge" : "";
+    var m = minutenHeute();
+    el("serie").textContent = m + " Min. heute" + (s > 0 ? " · " + s + (s === 1 ? " Tag" : " Tage") + " in Folge" : "");
   }
-
   function balken(anteil) { el("fortschritt").style.width = Math.round(anteil * 100) + "%"; }
 
-  // 1. Start
+  function schritt() { return stand.lauf.schritte[stand.lauf.idx]; }
+  function inhalt() {
+    var s = schritt();
+    return s.art === "thema" ? themaVon(s.id) : uebungVon(s.id);
+  }
+  // Fragen bzw. Übungen des aktuellen Schritts als einheitliche Liste
+  function aufgabe(nr) {
+    var s = schritt();
+    if (s.art === "thema") { var f = FRAGEN[nr]; return { art: "karte", q: f.q, a: f.a }; }
+    return uebungVon(s.id).uebungen[nr];
+  }
+  function aufgabenNummern() {
+    var s = schritt();
+    if (s.art === "thema") return mischen(fragenZu(themaVon(s.id))).slice(0, MAX_FRAGEN);
+    var u = uebungVon(s.id).uebungen.map(function (x, i) { return i; });
+    return mischen(u).slice(0, MAX_UEBUNGEN);
+  }
+
+  // 1. Startseite
   function startZeigen() {
-    var t = themaVon(stand.tagesthema);
-    el("start-titel").textContent = t.titel;
-    el("start-info").textContent = t.gruppe + " · " + t.folien.length + " Folien · " + fragenZu(t).length + " Fragen";
-    el("zaehler").textContent = "";
-    serieAnzeigen();
+    var m = minutenHeute();
+    el("ziel-text").textContent = m >= TAGESZIEL
+      ? "Tagesziel geschafft: " + m + " Minuten gelernt."
+      : m + " von " + TAGESZIEL + " Minuten gelernt – noch " + (TAGESZIEL - m) + " Minuten.";
+    el("ziel-balken").style.width = Math.min(100, Math.round(m / TAGESZIEL * 100)) + "%";
+    var box = el("bereich-kacheln");
+    box.innerHTML = "";
+    BEREICHE.forEach(function (b) {
+      var k = document.createElement("button");
+      k.className = "kachel";
+      var n = themenIm(b.name).length + uebungenIm(b.name).length;
+      k.innerHTML = "<strong></strong><span></span>";
+      k.querySelector("strong").textContent = b.name;
+      k.querySelector("span").textContent = b.text + " · " + n + " Themen";
+      k.onclick = function () { bereichZeigen(b.name); };
+      box.appendChild(k);
+    });
     zeige("start");
   }
 
-  // 2. Themenliste
-  function auswahlZeigen() {
+  // 2. Lernbereich
+  function bereichZeigen(name) {
+    stand.bereich = name;
+    el("bereich-titel").textContent = name;
+    el("einheit-info").textContent = name === "Grammatik"
+      ? "Ein Thema per Zufall mit Folien und Fragen, danach eine Grammatikübung."
+      : "Ein Thema per Zufall: Folien, dann Fragen.";
     var box = el("auswahl-liste");
     box.innerHTML = "";
     var gruppe = "";
-    THEMEN.forEach(function (t) {
-      if (t.gruppe !== gruppe) {
-        gruppe = t.gruppe;
-        var h = document.createElement("p");
-        h.className = "gruppe";
-        h.textContent = gruppe;
-        box.appendChild(h);
-      }
+    function zeile(titel, info, erledigtAm, klick) {
       var b = document.createElement("button");
       b.className = "thema-zeile";
-      var name = document.createElement("span");
-      name.textContent = t.titel;
-      var info = document.createElement("small");
-      var wann = stand.erledigt[t.id];
-      if (wann) { info.textContent = "✓ " + wann.split("-").reverse().slice(0, 2).join("."); info.className = "erledigt"; }
-      else { info.textContent = fragenZu(t).length + " Fragen"; }
-      b.appendChild(name);
-      b.appendChild(info);
-      b.onclick = function () { themaStarten(t.id); };
+      var n = document.createElement("span"); n.textContent = titel;
+      var i = document.createElement("small");
+      if (erledigtAm) { i.textContent = "✓ " + erledigtAm.split("-").reverse().slice(0, 2).join("."); i.className = "erledigt"; }
+      else i.textContent = info;
+      b.appendChild(n); b.appendChild(i);
+      b.onclick = klick;
       box.appendChild(b);
+    }
+    function ueberschrift(text) {
+      var h = document.createElement("p"); h.className = "gruppe"; h.textContent = text; box.appendChild(h);
+    }
+    themenIm(name).forEach(function (t) {
+      if (t.gruppe !== gruppe) { gruppe = t.gruppe; ueberschrift(gruppe); }
+      zeile(t.titel, fragenZu(t).length + " Fragen", stand.erledigt[t.id], function () {
+        laufStarten(name, false, [{ art: "thema", id: t.id }]);
+      });
     });
-    zeige("auswahl");
+    var ue = uebungenIm(name);
+    if (ue.length) {
+      ueberschrift("Grammatik üben");
+      ue.forEach(function (u) {
+        zeile(u.titel, u.uebungen.length + " Übungen", stand.erledigt[u.id], function () {
+          laufStarten(name, false, [{ art: "uebung", id: u.id }]);
+        });
+      });
+    }
+    zeige("bereich");
   }
 
-  function themaStarten(id) {
-    stand.thema = id;
+  // Lerneinheit: per Zufall zusammenstellen
+  function einheitStarten(name) {
+    var schritte = [];
+    var t = auswaehlen(themenIm(name));
+    if (t) schritte.push({ art: "thema", id: t.id });
+    var u = auswaehlen(uebungenIm(name));
+    if (u) schritte.push({ art: "uebung", id: u.id });
+    if (!schritte.length) return;
+    laufStarten(name, true, schritte);
+  }
+
+  function laufStarten(bereich, einheit, schritte) {
+    stand.lauf = { bereich: bereich, einheit: einheit, schritte: schritte, idx: 0 };
+    schrittStarten();
+  }
+  function schrittStarten() {
     stand.folie = 0;
-    folienZeigen();
+    var c = inhalt();
+    if (c.folien && c.folien.length) folienZeigen(); else aufgabenStarten();
   }
 
   // 3. Folien
   function folienZeigen() {
-    var t = themaVon(stand.thema);
-    var n = t.folien.length;
+    var c = inhalt();
+    var n = c.folien.length;
     var i = Math.min(stand.folie, n - 1);
-    el("folie-bild").src = t.folien[i];
-    el("folie-bild").alt = t.titel + ", Folie " + (i + 1);
-    if (i + 1 < n) { new Image().src = t.folien[i + 1]; } // nächste Folie vorladen
+    el("folie-bild").src = c.folien[i];
+    el("folie-bild").alt = c.titel + ", Folie " + (i + 1);
+    if (i + 1 < n) { new Image().src = c.folien[i + 1]; }
     el("folie-zurueck").disabled = (i === 0);
-    el("folie-weiter").textContent = (i === n - 1) ? "Zu den Fragen" : "Weiter";
-    el("zaehler").textContent = t.titel + " · Folie " + (i + 1) + " von " + n;
+    var wort = schritt().art === "thema" ? "Zu den Fragen" : "Zu den Übungen";
+    el("folie-weiter").textContent = (i === n - 1) ? wort : "Weiter";
+    el("folie-ueberspringen").textContent = "Folien überspringen, gleich " + (schritt().art === "thema" ? "zu den Fragen" : "zu den Übungen");
+    el("zaehler").textContent = c.titel + " · Folie " + (i + 1) + " von " + n;
     balken((i + 1) / n);
     serieAnzeigen();
     zeige("folien");
   }
-
   function folieWeiter() {
-    var n = themaVon(stand.thema).folien.length;
+    var n = inhalt().folien.length;
     if (stand.folie < n - 1) { stand.folie++; folienZeigen(); }
-    else { fragenStarten(); }
+    else aufgabenStarten();
   }
   function folieZurueck() {
     if (stand.folie > 0) { stand.folie--; folienZeigen(); }
   }
 
-  // 4. Fragen
-  function fragenStarten() {
-    var t = themaVon(stand.thema);
-    stand.runde = mischen(fragenZu(t), Math.random).slice(0, MAX_FRAGEN);
+  // 4. Fragen und Übungen
+  function aufgabenStarten() {
+    stand.runde = aufgabenNummern();
     stand.pos = 0;
     stand.ergebnis = [];
     karteZeigen();
@@ -334,68 +479,184 @@
   function karteZeigen() {
     var r = stand.runde;
     if (stand.pos >= r.length) { endeZeigen(); return; }
-    var k = FRAGEN[r[stand.pos]];
-    el("thema").textContent = themaVon(stand.thema).titel;
-    el("frage").textContent = k.q;
-    el("antworttext").textContent = k.a;
+    var a = aufgabe(r[stand.pos]);
+    stand.offen = false;
+    el("thema").textContent = inhalt().titel;
     el("antwort").hidden = true;
-    el("knoepfe-zeigen").hidden = false;
+    el("antwort").innerHTML = "";
+    el("eingabe").hidden = true; el("eingabe").value = ""; el("eingabe").disabled = false;
+    el("eingabe-lang").hidden = true; el("eingabe-lang").value = ""; el("eingabe-lang").disabled = false;
+    el("wahl-box").hidden = true; el("wahl-box").innerHTML = "";
+    el("knoepfe-zeigen").hidden = true;
     el("knoepfe-bewerten").hidden = true;
-    el("zaehler").textContent = "Frage " + (stand.pos + 1) + " von " + r.length;
-    balken(stand.pos / r.length);
+    el("knoepfe-weiter").hidden = true;
+
+    if (a.art === "karte") {
+      el("frage").textContent = a.q;
+      el("zeigen").textContent = "Antwort zeigen";
+      el("knoepfe-zeigen").hidden = false;
+    } else if (a.art === "luecke") {
+      el("frage").innerHTML = "";
+      el("frage").appendChild(document.createTextNode(a.satz.replace("___", "_____")));
+      if (a.hinweis) {
+        var h = document.createElement("span"); h.className = "hinweis"; h.textContent = " (" + a.hinweis + ")";
+        el("frage").appendChild(h);
+      }
+      el("eingabe").hidden = false;
+      el("zeigen").textContent = "Prüfen";
+      el("knoepfe-zeigen").hidden = false;
+      setTimeout(function () { el("eingabe").focus(); }, 50);
+    } else if (a.art === "wahl") {
+      el("frage").textContent = a.satz.replace("___", "_____");
+      el("wahl-box").hidden = false;
+      mischen(a.optionen).forEach(function (o) {
+        var b = document.createElement("button");
+        b.className = "btn-leise wahl";
+        b.textContent = o;
+        b.onclick = function () { wahlPruefen(a, o); };
+        el("wahl-box").appendChild(b);
+      });
+    } else if (a.art === "umformen") {
+      el("frage").textContent = a.vorlage;
+      var hinw = document.createElement("span"); hinw.className = "hinweis"; hinw.textContent = " – in indirekte Rede umformen";
+      if (a.aufgabe) hinw.textContent = " – " + a.aufgabe;
+      el("frage").appendChild(hinw);
+      el("eingabe-lang").hidden = false;
+      el("zeigen").textContent = "Lösung zeigen";
+      el("knoepfe-zeigen").hidden = false;
+    }
+    var gesamt = r.length;
+    el("zaehler").textContent = (schritt().art === "thema" ? "Frage " : "Übung ") + (stand.pos + 1) + " von " + gesamt;
+    balken(stand.pos / gesamt);
     serieAnzeigen();
     zeige("karte");
   }
 
-  function antwortZeigen() {
-    el("antwort").hidden = false;
-    el("knoepfe-zeigen").hidden = true;
-    el("knoepfe-bewerten").hidden = false;
+  function antwortAbsatz(text, klasse) {
+    var p = document.createElement("p");
+    if (klasse) p.className = klasse;
+    p.textContent = text;
+    el("antwort").appendChild(p);
   }
 
-  function bewerten(gewusst) {
-    stand.ergebnis.push({ nr: stand.runde[stand.pos], ok: gewusst });
+  // „Antwort zeigen“ / „Prüfen“ / „Lösung zeigen“
+  function zeigenKlick() {
+    var a = aufgabe(stand.runde[stand.pos]);
+    stand.offen = true;
+    el("knoepfe-zeigen").hidden = true;
+    el("antwort").hidden = false;
+    if (a.art === "karte") {
+      antwortAbsatz(a.a);
+      el("knoepfe-bewerten").hidden = false;
+    } else if (a.art === "luecke") {
+      var eingabe = el("eingabe").value;
+      el("eingabe").disabled = true;
+      var ok = a.loesung.some(function (l) { return vereinfachen(l) === vereinfachen(eingabe); });
+      antwortAbsatz(ok ? "Richtig." : "Nicht ganz. Richtig: " + a.loesung[0], "urteil " + (ok ? "ja" : "nein"));
+      if (a.erkl) antwortAbsatz(a.erkl);
+      stand.ergebnisOffen = ok;
+      el("knoepfe-weiter").hidden = false;
+      el("weiter").focus();
+    } else if (a.art === "umformen") {
+      var text = el("eingabe-lang").value;
+      el("eingabe-lang").disabled = true;
+      var muster = a.loesung.split(" (auch")[0];
+      var gleich = vereinfachen(text) === vereinfachen(muster);
+      if (gleich) antwortAbsatz("Richtig.", "urteil ja");
+      antwortAbsatz("Musterlösung: " + a.loesung);
+      if (a.erkl) antwortAbsatz(a.erkl);
+      if (gleich) { stand.ergebnisOffen = true; el("knoepfe-weiter").hidden = false; }
+      else el("knoepfe-bewerten").hidden = false;
+    }
+  }
+
+  function wahlPruefen(a, gewaehlt) {
+    if (stand.offen) return;
+    stand.offen = true;
+    var ok = (gewaehlt === a.loesung);
+    Array.prototype.forEach.call(el("wahl-box").children, function (b) {
+      b.disabled = true;
+      if (b.textContent === a.loesung) b.classList.add("richtig");
+      else if (b.textContent === gewaehlt) b.classList.add("falsch");
+    });
+    el("antwort").hidden = false;
+    antwortAbsatz(ok ? "Richtig." : "Nicht ganz. Richtig: " + a.loesung, "urteil " + (ok ? "ja" : "nein"));
+    if (a.erkl) antwortAbsatz(a.erkl);
+    stand.ergebnisOffen = ok;
+    el("knoepfe-weiter").hidden = false;
+  }
+
+  function bewerten(ok) {
+    stand.ergebnis.push({ nr: stand.runde[stand.pos], ok: ok });
     stand.pos++;
     sichern();
     karteZeigen();
   }
 
-  // 5. Auswertung
+  function aufgabeText(nr) {
+    var a = aufgabe(nr);
+    return a.q || a.satz || a.vorlage;
+  }
+
+  // 5. Auswertung eines Schritts
   function endeZeigen() {
-    stand.erledigt[stand.thema] = heute;
-    if (stand.serieTag !== heute) {
-      var g = new Date(); g.setDate(g.getDate() - 1);
-      stand.serie = (stand.serieTag === tagSchluessel(g)) ? (stand.serie || 0) + 1 : 1;
-      stand.serieTag = heute;
-    }
+    var s = schritt();
+    var c = inhalt();
+    stand.erledigt[s.id] = heute;
     var gewusst = stand.ergebnis.filter(function (e) { return e.ok; }).length;
     var offen = stand.ergebnis.filter(function (e) { return !e.ok; });
-
-    el("ende-titel").textContent = gewusst + " von " + stand.ergebnis.length + " gewusst";
-    el("ende-text").textContent = offen.length ? "Diese Fragen waren noch nicht sicher:" : "Alles gewusst. Bis morgen!";
+    el("ende-etikett").textContent = c.titel;
+    el("ende-titel").textContent = gewusst + " von " + stand.ergebnis.length + (s.art === "thema" ? " gewusst" : " richtig");
+    el("ende-text").textContent = offen.length ? "Das war noch nicht sicher:" : "Alles richtig.";
     var liste = el("ende-liste");
     liste.innerHTML = "";
     offen.forEach(function (e) {
       var li = document.createElement("li");
-      li.textContent = FRAGEN[e.nr].q;
+      li.textContent = aufgabeText(e.nr);
       liste.appendChild(li);
     });
+    var letzter = stand.lauf.idx >= stand.lauf.schritte.length - 1;
     el("wiederholen").hidden = offen.length === 0;
-    el("zaehler").textContent = themaVon(stand.thema).titel + " · fertig";
+    el("folien-nochmal").hidden = !(c.folien && c.folien.length);
+    el("ende-weiter").hidden = !stand.lauf.einheit;
+    el("ende-weiter").textContent = letzter ? "Lerneinheit abschließen" : "Weiter zur Grammatikübung";
+    el("ende-liste-knopf").hidden = stand.lauf.einheit;
+    el("zaehler").textContent = c.titel + " · fertig";
     balken(1);
     serieAnzeigen();
     zeige("ende");
   }
 
+  function endeWeiter() {
+    if (stand.lauf.idx < stand.lauf.schritte.length - 1) { stand.lauf.idx++; schrittStarten(); }
+    else fertigZeigen();
+  }
+
+  // 6. Lerneinheit fertig
+  function fertigZeigen() {
+    var m = minutenHeute();
+    if (m >= TAGESZIEL) {
+      el("fertig-titel").textContent = "Tagesziel geschafft";
+      el("fertig-text").textContent = "Heute " + m + " Minuten gelernt. Du kannst aufhören – oder noch eine Einheit machen.";
+      el("naechste").className = "btn-leise";
+    } else {
+      el("fertig-titel").textContent = "Noch " + (TAGESZIEL - m) + " Minuten bis zum Tagesziel";
+      el("fertig-text").textContent = "Heute " + m + " von " + TAGESZIEL + " Minuten gelernt.";
+      el("naechste").className = "btn-haupt";
+    }
+    zeige("fertig");
+  }
+
   // ── Knöpfe ──
-  el("start-los").onclick = function () { themaStarten(stand.tagesthema); };
-  el("start-wahl").onclick = auswahlZeigen;
+  el("einheit-los").onclick = function () { einheitStarten(stand.bereich); };
+  el("bereich-zurueck").onclick = startZeigen;
   el("folie-weiter").onclick = folieWeiter;
   el("folie-zurueck").onclick = folieZurueck;
-  el("folie-ueberspringen").onclick = fragenStarten;
-  el("zeigen").onclick = antwortZeigen;
+  el("folie-ueberspringen").onclick = aufgabenStarten;
+  el("zeigen").onclick = zeigenKlick;
   el("gewusst").onclick = function () { bewerten(true); };
   el("nochmal").onclick = function () { bewerten(false); };
+  el("weiter").onclick = function () { bewerten(stand.ergebnisOffen); };
   el("wiederholen").onclick = function () {
     stand.runde = stand.ergebnis.filter(function (e) { return !e.ok; }).map(function (e) { return e.nr; });
     stand.pos = 0;
@@ -403,7 +664,10 @@
     karteZeigen();
   };
   el("folien-nochmal").onclick = function () { stand.folie = 0; folienZeigen(); };
-  el("anderes").onclick = auswahlZeigen;
+  el("ende-weiter").onclick = endeWeiter;
+  el("ende-liste-knopf").onclick = function () { bereichZeigen(stand.lauf.bereich); };
+  el("naechste").onclick = function () { einheitStarten(stand.lauf.bereich); };
+  el("fertig-start").onclick = startZeigen;
 
   // Wischen auf der Folie
   var startX = null;
@@ -416,7 +680,7 @@
     startX = null;
   });
 
-  // Tastatur: Pfeile für Folien, Leertaste = Antwort, J = gewusst, N = nicht gewusst
+  // Tastatur: Pfeile für Folien; Enter = prüfen/weiter; bei Karten Leertaste = Antwort, J/N = bewerten
   document.addEventListener("keydown", function (e) {
     if (!el("folien").hidden) {
       if (e.key === "ArrowRight") folieWeiter();
@@ -424,20 +688,27 @@
       return;
     }
     if (el("karte").hidden) return;
-    var offen = !el("antwort").hidden;
-    if (e.key === " " && !offen) { e.preventDefault(); antwortZeigen(); }
-    else if (offen && (e.key === "j" || e.key === "J")) bewerten(true);
-    else if (offen && (e.key === "n" || e.key === "N")) bewerten(false);
+    var inFeld = (document.activeElement === el("eingabe") || document.activeElement === el("eingabe-lang"));
+    if (e.key === "Enter" && document.activeElement === el("eingabe") && !el("knoepfe-zeigen").hidden) { e.preventDefault(); zeigenKlick(); return; }
+    if (e.key === "Enter" && !el("knoepfe-weiter").hidden && document.activeElement !== el("weiter")) { e.preventDefault(); el("weiter").click(); return; }
+    if (inFeld) return;
+    if (e.key === " " && !el("knoepfe-zeigen").hidden) { e.preventDefault(); zeigenKlick(); }
+    else if (!el("knoepfe-bewerten").hidden && (e.key === "j" || e.key === "J")) bewerten(true);
+    else if (!el("knoepfe-bewerten").hidden && (e.key === "n" || e.key === "N")) bewerten(false);
   });
 
   // ── Los ──
   el("datum").textContent = new Date().toLocaleDateString("de-AT", { weekday: "long", day: "numeric", month: "long" });
-  el("fuss").textContent = THEMEN.length + " Themen · " + FRAGEN.length + " Karten · Projekt „IT für Senioren“";
+  var anzUeb = UEBUNGEN.reduce(function (s, u) { return s + u.uebungen.length; }, 0);
+  el("fuss").textContent = (THEMEN.length + UEBUNGEN.length) + " Themen · " + (FRAGEN.length + anzUeb) + " Karten und Übungen";
 
-  if (stand.phase === "folien") folienZeigen();
-  else if (stand.phase === "karte" && stand.runde.length) karteZeigen();
-  else if (stand.phase === "ende" && stand.ergebnis.length) endeZeigen();
-  else if (stand.phase === "auswahl") auswahlZeigen();
+  // Nach dem Neuladen dort weitermachen, wo man war
+  var gueltig = stand.lauf && stand.lauf.schritte && inhalt && (function () { try { return !!inhalt(); } catch (e) { return false; } })();
+  if (gueltig && stand.phase === "folien") folienZeigen();
+  else if (gueltig && stand.phase === "karte" && stand.runde && stand.pos < stand.runde.length) karteZeigen();
+  else if (gueltig && stand.phase === "ende" && stand.ergebnis) endeZeigen();
+  else if (gueltig && stand.phase === "fertig") fertigZeigen();
+  else if (stand.phase === "bereich" && stand.bereich) bereichZeigen(stand.bereich);
   else startZeigen();
 </script>
 </body>
