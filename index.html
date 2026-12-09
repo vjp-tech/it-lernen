@@ -551,7 +551,7 @@
     } else if (a.art === "luecke") {
       var eingabe = el("eingabe").value;
       el("eingabe").disabled = true;
-      var ok = a.loesung.some(function (l) { return vereinfachen(l) === vereinfachen(eingabe); });
+      var ok = a.loesung.some(function (l) { return vereinfachen(l) === vereinfachen(eingabe) || vereinfachen(a.satz.replace("___", l)) === vereinfachen(eingabe); });
       antwortAbsatz(ok ? "Richtig." : "Nicht ganz. Richtig: " + a.loesung[0], "urteil " + (ok ? "ja" : "nein"));
       if (a.erkl) antwortAbsatz(a.erkl);
       stand.ergebnisOffen = ok;
