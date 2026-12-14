@@ -403,7 +403,11 @@
     function ueberschrift(text) {
       var h = document.createElement("p"); h.className = "gruppe"; h.textContent = text; box.appendChild(h);
     }
-    themenIm(name).forEach(function (t) {
+    // nach Gruppen ordnen, in der Reihenfolge, in der eine Gruppe zum ersten Mal vorkommt
+    var reihe = [];
+    themenIm(name).forEach(function (t) { if (reihe.indexOf(t.gruppe) === -1) reihe.push(t.gruppe); });
+    var sortiert = themenIm(name).slice().sort(function (x, y) { return reihe.indexOf(x.gruppe) - reihe.indexOf(y.gruppe); });
+    sortiert.forEach(function (t) {
       if (t.gruppe !== gruppe) { gruppe = t.gruppe; ueberschrift(gruppe); }
       zeile(t.titel, fragenZu(t).length + " Fragen", stand.erledigt[t.id], function () {
         laufStarten(name, false, [{ art: "thema", id: t.id }]);

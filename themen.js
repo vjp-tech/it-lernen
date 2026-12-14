@@ -759,5 +759,264 @@ const THEMEN = [
   "fragen": [
    "CT Sicheres Verhalten"
   ]
+ },
+ {
+  "id": "af-hersteller",
+  "gruppe": "Android vertieft (für mich)",
+  "titel": "Android-Geräte und Hersteller",
+  "folien": [
+   "folien/af-hersteller/01.jpg",
+   "folien/af-hersteller/02.jpg",
+   "folien/af-hersteller/03.jpg",
+   "folien/af-hersteller/04.jpg",
+   "folien/af-hersteller/05.jpg",
+   "folien/af-hersteller/06.jpg",
+   "folien/af-hersteller/07.jpg",
+   "folien/af-hersteller/08.jpg"
+  ],
+  "fragen": [
+   "AF Hersteller"
+  ]
+ },
+ {
+  "id": "af-einfuehrung",
+  "gruppe": "Android vertieft (für mich)",
+  "titel": "Einführung in Android",
+  "folien": [
+   "folien/af-einfuehrung/01.jpg",
+   "folien/af-einfuehrung/02.jpg",
+   "folien/af-einfuehrung/03.jpg",
+   "folien/af-einfuehrung/04.jpg",
+   "folien/af-einfuehrung/05.jpg",
+   "folien/af-einfuehrung/06.jpg",
+   "folien/af-einfuehrung/07.jpg",
+   "folien/af-einfuehrung/08.jpg",
+   "folien/af-einfuehrung/09.jpg",
+   "folien/af-einfuehrung/10.jpg",
+   "folien/af-einfuehrung/11.jpg",
+   "folien/af-einfuehrung/12.jpg",
+   "folien/af-einfuehrung/13.jpg",
+   "folien/af-einfuehrung/14.jpg",
+   "folien/af-einfuehrung/15.jpg",
+   "folien/af-einfuehrung/16.jpg"
+  ],
+  "fragen": [
+   "AF Einführung"
+  ]
+ },
+ {
+  "id": "af-schuetzen",
+  "gruppe": "Android vertieft (für mich)",
+  "titel": "Android-Gerät schützen",
+  "folien": [
+   "folien/af-schuetzen/01.jpg",
+   "folien/af-schuetzen/02.jpg",
+   "folien/af-schuetzen/03.jpg",
+   "folien/af-schuetzen/04.jpg",
+   "folien/af-schuetzen/05.jpg",
+   "folien/af-schuetzen/06.jpg",
+   "folien/af-schuetzen/07.jpg",
+   "folien/af-schuetzen/08.jpg",
+   "folien/af-schuetzen/09.jpg",
+   "folien/af-schuetzen/10.jpg",
+   "folien/af-schuetzen/11.jpg",
+   "folien/af-schuetzen/12.jpg",
+   "folien/af-schuetzen/13.jpg",
+   "folien/af-schuetzen/14.jpg"
+  ],
+  "fragen": [
+   "AF Schützen"
+  ]
+ },
+ {
+  "id": "af-apps",
+  "gruppe": "Android vertieft (für mich)",
+  "titel": "Apps auf Android verwenden",
+  "folien": [
+   "folien/af-apps/01.jpg",
+   "folien/af-apps/02.jpg",
+   "folien/af-apps/03.jpg",
+   "folien/af-apps/04.jpg",
+   "folien/af-apps/05.jpg",
+   "folien/af-apps/06.jpg",
+   "folien/af-apps/07.jpg",
+   "folien/af-apps/08.jpg",
+   "folien/af-apps/09.jpg",
+   "folien/af-apps/10.jpg",
+   "folien/af-apps/11.jpg"
+  ],
+  "fragen": [
+   "AF Apps"
+  ]
+ },
+ {
+  "id": "af-einstellungen",
+  "gruppe": "Android vertieft (für mich)",
+  "titel": "Android-Einstellungen ändern",
+  "folien": [
+   "folien/af-einstellungen/01.jpg",
+   "folien/af-einstellungen/02.jpg",
+   "folien/af-einstellungen/03.jpg",
+   "folien/af-einstellungen/04.jpg",
+   "folien/af-einstellungen/05.jpg",
+   "folien/af-einstellungen/06.jpg",
+   "folien/af-einstellungen/07.jpg",
+   "folien/af-einstellungen/08.jpg",
+   "folien/af-einstellungen/09.jpg",
+   "folien/af-einstellungen/10.jpg",
+   "folien/af-einstellungen/11.jpg",
+   "folien/af-einstellungen/12.jpg",
+   "folien/af-einstellungen/13.jpg",
+   "folien/af-einstellungen/14.jpg",
+   "folien/af-einstellungen/15.jpg",
+   "folien/af-einstellungen/16.jpg",
+   "folien/af-einstellungen/17.jpg"
+  ],
+  "fragen": [
+   "AF Einstellungen"
+  ]
+ },
+ {
+  "id": "id-austria-einf",
+  "gruppe": "Weitere Themen",
+  "titel": "ID Austria: Einführung",
+  "folien": [
+   "folien/id-austria-einf/01.jpg",
+   "folien/id-austria-einf/02.jpg",
+   "folien/id-austria-einf/03.jpg",
+   "folien/id-austria-einf/04.jpg",
+   "folien/id-austria-einf/05.jpg",
+   "folien/id-austria-einf/06.jpg",
+   "folien/id-austria-einf/07.jpg",
+   "folien/id-austria-einf/08.jpg",
+   "folien/id-austria-einf/09.jpg",
+   "folien/id-austria-einf/10.jpg",
+   "folien/id-austria-einf/11.jpg",
+   "folien/id-austria-einf/12.jpg",
+   "folien/id-austria-einf/13.jpg",
+   "folien/id-austria-einf/14.jpg",
+   "folien/id-austria-einf/15.jpg",
+   "folien/id-austria-einf/16.jpg",
+   "folien/id-austria-einf/17.jpg",
+   "folien/id-austria-einf/18.jpg",
+   "folien/id-austria-einf/19.jpg",
+   "folien/id-austria-einf/20.jpg"
+  ],
+  "fragen": [
+   "ID Austria Einführung"
+  ]
+ },
+ {
+  "id": "google-drive",
+  "gruppe": "Google-Dienste",
+  "titel": "Google Drive",
+  "folien": [
+   "folien/google-drive/01.jpg",
+   "folien/google-drive/02.jpg",
+   "folien/google-drive/03.jpg",
+   "folien/google-drive/04.jpg",
+   "folien/google-drive/05.jpg",
+   "folien/google-drive/06.jpg",
+   "folien/google-drive/07.jpg",
+   "folien/google-drive/08.jpg",
+   "folien/google-drive/09.jpg",
+   "folien/google-drive/10.jpg",
+   "folien/google-drive/11.jpg",
+   "folien/google-drive/12.jpg",
+   "folien/google-drive/13.jpg"
+  ],
+  "fragen": [
+   "Google Drive"
+  ]
+ },
+ {
+  "id": "google-fotos",
+  "gruppe": "Google-Dienste",
+  "titel": "Google Fotos",
+  "folien": [
+   "folien/google-fotos/01.jpg",
+   "folien/google-fotos/02.jpg",
+   "folien/google-fotos/03.jpg",
+   "folien/google-fotos/04.jpg",
+   "folien/google-fotos/05.jpg",
+   "folien/google-fotos/06.jpg",
+   "folien/google-fotos/07.jpg",
+   "folien/google-fotos/08.jpg",
+   "folien/google-fotos/09.jpg",
+   "folien/google-fotos/10.jpg",
+   "folien/google-fotos/11.jpg",
+   "folien/google-fotos/12.jpg",
+   "folien/google-fotos/13.jpg",
+   "folien/google-fotos/14.jpg"
+  ],
+  "fragen": [
+   "Google Fotos"
+  ]
+ },
+ {
+  "id": "google-workspace",
+  "gruppe": "Google-Dienste",
+  "titel": "Google Workspace",
+  "folien": [
+   "folien/google-workspace/01.jpg",
+   "folien/google-workspace/02.jpg",
+   "folien/google-workspace/03.jpg",
+   "folien/google-workspace/04.jpg",
+   "folien/google-workspace/05.jpg",
+   "folien/google-workspace/06.jpg",
+   "folien/google-workspace/07.jpg",
+   "folien/google-workspace/08.jpg",
+   "folien/google-workspace/09.jpg"
+  ],
+  "fragen": [
+   "Google Workspace"
+  ]
+ },
+ {
+  "id": "tipp-pin",
+  "gruppe": "IT-Tipps",
+  "titel": "PIN, PUK & Co.",
+  "folien": [
+   "folien/tipp-pin/01.jpg",
+   "folien/tipp-pin/02.jpg",
+   "folien/tipp-pin/03.jpg",
+   "folien/tipp-pin/04.jpg",
+   "folien/tipp-pin/05.jpg",
+   "folien/tipp-pin/06.jpg",
+   "folien/tipp-pin/07.jpg",
+   "folien/tipp-pin/08.jpg"
+  ],
+  "fragen": [
+   "Tipp PIN und Co"
+  ]
+ },
+ {
+  "id": "tipp-konto",
+  "gruppe": "IT-Tipps",
+  "titel": "Google-Konto und Apple-Account",
+  "folien": [
+   "folien/tipp-konto/01.jpg",
+   "folien/tipp-konto/02.jpg",
+   "folien/tipp-konto/03.jpg",
+   "folien/tipp-konto/04.jpg",
+   "folien/tipp-konto/05.jpg",
+   "folien/tipp-konto/06.jpg"
+  ],
+  "fragen": [
+   "Tipp Konto am Smartphone"
+  ]
+ },
+ {
+  "id": "tipp-wa-stumm",
+  "gruppe": "IT-Tipps",
+  "titel": "WhatsApp-Gruppe stummschalten",
+  "folien": [
+   "folien/tipp-wa-stumm/01.jpg",
+   "folien/tipp-wa-stumm/02.jpg",
+   "folien/tipp-wa-stumm/03.jpg"
+  ],
+  "fragen": [
+   "Tipp WhatsApp stummschalten"
+  ]
  }
 ];
