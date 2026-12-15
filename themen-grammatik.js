@@ -255,5 +255,33 @@ THEMEN.push(
   "fragen": [
    "DE Adjektiv"
   ]
+ },
+ {
+  "id": "kl-einfuehrung",
+  "bereich": "Grammatik",
+  "gruppe": "Kognitive Linguistik",
+  "quelle": "Vorlesung Kognitive Linguistik",
+  "titel": "Einführung in die kognitive Linguistik",
+  "folien": [
+   "folien/kl-einfuehrung/01.jpg",
+   "folien/kl-einfuehrung/02.jpg",
+   "folien/kl-einfuehrung/03.jpg",
+   "folien/kl-einfuehrung/04.jpg",
+   "folien/kl-einfuehrung/05.jpg",
+   "folien/kl-einfuehrung/06.jpg",
+   "folien/kl-einfuehrung/07.jpg",
+   "folien/kl-einfuehrung/08.jpg",
+   "folien/kl-einfuehrung/09.jpg",
+   "folien/kl-einfuehrung/10.jpg",
+   "folien/kl-einfuehrung/11.jpg",
+   "folien/kl-einfuehrung/12.jpg",
+   "folien/kl-einfuehrung/13.jpg",
+   "folien/kl-einfuehrung/14.jpg",
+   "folien/kl-einfuehrung/15.jpg",
+   "folien/kl-einfuehrung/16.jpg"
+  ],
+  "fragen": [
+   "KL Einführung"
+  ]
  }
 );

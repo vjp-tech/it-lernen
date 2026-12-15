@@ -90,6 +90,19 @@
   }
   .folie img { display: block; width: 100%; height: auto; }
 
+  /* Lernartikel */
+  .artikel { background: var(--card); border-radius: 12px; padding: 22px 20px; box-shadow: 0 2px 10px rgba(34, 26, 16, 0.07); font-size: 17px; line-height: 1.6; }
+  .artikel h2 { font-family: Georgia, "Times New Roman", serif; font-size: 22px; margin: 26px 0 8px; }
+  .artikel h2.artikel-titel { font-size: 26px; margin-top: 0; }
+  .artikel h3 { font-size: 18px; margin: 20px 0 6px; }
+  .artikel p, .artikel li { margin: 0 0 12px; }
+  .artikel table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 15px; }
+  .artikel th, .artikel td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eadfd2; vertical-align: top; }
+  .artikel em { color: var(--accent); }
+  .begriffe { margin-top: 28px; padding-top: 8px; border-top: 2px solid #eadfd2; }
+  .begriffe dt { font-weight: 600; margin-top: 12px; }
+  .begriffe dd { margin: 2px 0 0; color: var(--muted); }
+
   /* Themenliste */
   .gruppe { margin: 22px 0 8px; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
   .thema-zeile {
@@ -157,6 +170,15 @@
     <button class="link" id="bereich-zurueck">Zurück zur Startseite</button>
   </section>
 
+  <!-- 3a. Lernartikel -->
+  <section id="artikel" hidden>
+    <article class="artikel" id="artikel-text"></article>
+    <div class="knoepfe">
+      <button class="btn-haupt" id="artikel-weiter">Weiter zu den Folien</button>
+    </div>
+    <button class="link" id="artikel-ueberspringen">Artikel überspringen</button>
+  </section>
+
   <!-- 3. Folien -->
   <section id="folien" hidden>
     <div class="folie"><img id="folie-bild" alt=""></div>
@@ -196,6 +218,7 @@
     <div class="knoepfe spalte">
       <button class="btn-haupt" id="ende-weiter">Weiter</button>
       <button class="btn-nochmal" id="wiederholen">Falsche wiederholen</button>
+      <button class="btn-leise" id="artikel-nochmal">Artikel nochmal lesen</button>
       <button class="btn-leise" id="folien-nochmal">Folien nochmal ansehen</button>
       <button class="btn-leise" id="ende-liste-knopf">Anderes Thema</button>
     </div>
@@ -219,6 +242,7 @@
 <script src="fragen.js"></script>
 <script src="themen-grammatik.js"></script>
 <script src="fragen-grammatik.js"></script>
+<script src="artikel-grammatik.js"></script>
 <script src="grammatik-uebungen.js"></script>
 <script>
   // ── Einstellungen ──
@@ -302,7 +326,7 @@
     document.addEventListener(ev, function () { letzteAktion = Date.now(); }, { passive: true });
   });
   setInterval(function () {
-    var lernt = ["folien", "karte", "ende"].indexOf(stand.phase) !== -1;
+    var lernt = ["artikel", "folien", "karte", "ende"].indexOf(stand.phase) !== -1;
     if (lernt && document.visibilityState === "visible" && (Date.now() - letzteAktion) < LEERLAUF * 1000) {
       var t = tagSchluessel(new Date());
       stand.sekunden[t] = (stand.sekunden[t] || 0) + 5;
@@ -321,11 +345,11 @@
 
   // ── Anzeige ──
   var el = function (id) { return document.getElementById(id); };
-  var ansichten = ["start", "bereich", "folien", "karte", "ende", "fertig"];
+  var ansichten = ["start", "bereich", "artikel", "folien", "karte", "ende", "fertig"];
 
   function zeige(name) {
     ansichten.forEach(function (b) { el(b).hidden = (b !== name); });
-    var mitStatus = (name === "folien" || name === "karte" || name === "ende");
+    var mitStatus = (name === "artikel" || name === "folien" || name === "karte" || name === "ende");
     el("statuszeile").hidden = !mitStatus;
     el("balken").hidden = !mitStatus;
     stand.phase = name;
@@ -442,8 +466,28 @@
   }
   function schrittStarten() {
     stand.folie = 0;
+    if (artikelZu(schritt())) artikelZeigen(); else nachArtikel();
+  }
+  function nachArtikel() {
+    stand.folie = 0;
     var c = inhalt();
     if (c.folien && c.folien.length) folienZeigen(); else aufgabenStarten();
+  }
+
+  // 3a. Lernartikel (zuerst lesen, dann Folien, dann Fragen)
+  function artikelZu(s) {
+    return (s && s.art === "thema" && typeof ARTIKEL !== "undefined" && ARTIKEL[s.id]) || "";
+  }
+  function artikelZeigen() {
+    var c = inhalt();
+    el("artikel-text").innerHTML = artikelZu(schritt());
+    var hatFolien = c.folien && c.folien.length;
+    el("artikel-weiter").textContent = hatFolien ? "Weiter zu den Folien" : "Weiter zu den Fragen";
+    el("artikel-ueberspringen").textContent = hatFolien ? "Artikel überspringen, gleich zu den Folien" : "Artikel überspringen, gleich zu den Fragen";
+    el("zaehler").textContent = c.titel + " · Artikel";
+    balken(0);
+    serieAnzeigen();
+    zeige("artikel");
   }
 
   // 3. Folien
@@ -622,6 +666,7 @@
     var letzter = stand.lauf.idx >= stand.lauf.schritte.length - 1;
     el("wiederholen").hidden = offen.length === 0;
     el("folien-nochmal").hidden = !(c.folien && c.folien.length);
+    el("artikel-nochmal").hidden = !artikelZu(s);
     el("ende-weiter").hidden = !stand.lauf.einheit;
     el("ende-weiter").textContent = letzter ? "Lerneinheit abschließen" : "Weiter zur Grammatikübung";
     el("ende-liste-knopf").hidden = stand.lauf.einheit;
@@ -657,6 +702,9 @@
   el("folie-weiter").onclick = folieWeiter;
   el("folie-zurueck").onclick = folieZurueck;
   el("folie-ueberspringen").onclick = aufgabenStarten;
+  el("artikel-weiter").onclick = nachArtikel;
+  el("artikel-ueberspringen").onclick = nachArtikel;
+  el("artikel-nochmal").onclick = artikelZeigen;
   el("zeigen").onclick = zeigenKlick;
   el("gewusst").onclick = function () { bewerten(true); };
   el("nochmal").onclick = function () { bewerten(false); };
@@ -708,7 +756,8 @@
 
   // Nach dem Neuladen dort weitermachen, wo man war
   var gueltig = stand.lauf && stand.lauf.schritte && inhalt && (function () { try { return !!inhalt(); } catch (e) { return false; } })();
-  if (gueltig && stand.phase === "folien") folienZeigen();
+  if (gueltig && stand.phase === "artikel" && artikelZu(schritt())) artikelZeigen();
+  else if (gueltig && stand.phase === "folien") folienZeigen();
   else if (gueltig && stand.phase === "karte" && stand.runde && stand.pos < stand.runde.length) karteZeigen();
   else if (gueltig && stand.phase === "ende" && stand.ergebnis) endeZeigen();
   else if (gueltig && stand.phase === "fertig") fertigZeigen();

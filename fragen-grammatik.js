@@ -223,5 +223,19 @@ FRAGEN.push(
 {"t": "DE Adjektiv", "q": "Warum ist der unbestimmte Artikel vor Personennamen kontraikonisch?", "a": "Eigennamen sind von sich aus bestimmt; der unbestimmte Artikel stellt sie als unbestimmt dar."},
 {"t": "DE Adjektiv", "q": "Wie verbessert man „das politische Berlin schweigt“?", "a": "Streichen: „Berlin schweigt dazu“ – Metonymie für die Bundesregierung."},
 {"t": "DE Adjektiv", "q": "Welche drei Mängel hat das Adjektiv in der Prosa?", "a": "Es ist nichtssagend (steht im Wörterbuch), statisch (hält die Handlung an) und wertend (nimmt dem Leser das Urteil vorweg)."},
-{"t": "DE Adjektiv", "q": "Was zeigt das Gleichnis von Server und Browser?", "a": "„Er war wütend“ liefert das fertige Ergebnis. Einzelhandlungen (roter Kopf, Faust auf dem Tisch) lassen den Leser selbst schließen – das macht Lesen spannend."}
+{"t": "DE Adjektiv", "q": "Was zeigt das Gleichnis von Server und Browser?", "a": "„Er war wütend“ liefert das fertige Ergebnis. Einzelhandlungen (roter Kopf, Faust auf dem Tisch) lassen den Leser selbst schließen – das macht Lesen spannend."},
+{"t": "KL Einführung", "q": "Worauf beruht jede Grammatik, die man in Schule oder Studium lernt?", "a": "Auf einem Modell davon, wie Sprache im Kopf funktioniert – meist ohne dass gesagt wird, welches Modell und was es nicht erklären kann."},
+{"t": "KL Einführung", "q": "Nenne die fünf Sprachwissensmodelle der Vorlesung.", "a": "Traditionelle Grammatik, Strukturalismus (Saussure), Dependenz- und Valenzgrammatik (Tesnière), funktionale Grammatik (z. B. Duden-Grammatik), generative Grammatik (Chomsky)."},
+{"t": "KL Einführung", "q": "Wo scheitert die traditionelle Grammatik?", "a": "Bei nicht flektierbaren Wörtern: Präpositionen, Adverbien, Wechselpräpositionen wie wegen mit Genitiv oder Dativ."},
+{"t": "KL Einführung", "q": "Welches Leitbild hat die generative Grammatik, und wo stößt sie an Grenzen?", "a": "Der Computer: Körper als Hardware, Sprache als Software, angeborene Universalgrammatik. Grenzen: lebenslanges Lernen, Mehrsprachigkeit, Dialekt neben Standard."},
+{"t": "KL Einführung", "q": "Was ist die Origo nach Karl Bühler?", "a": "Der Nullpunkt des Sprechens: das Ich, Hier und Jetzt des Sprechers."},
+{"t": "KL Einführung", "q": "Nenne die drei Arten der Deixis nach Bühler.", "a": "Deixis ad oculos (im Wahrnehmungsraum), anaphorische Deixis, Deixis am Phantasma (auf das, was es nicht gibt, z. B. „Im Wald lebt eine Hexe“)."},
+{"t": "KL Einführung", "q": "Ist Sprache laut kognitiver Linguistik angeboren?", "a": "Nein. Sie ist ein kulturelles Werkzeug, das man lernt wie Radfahren oder Schwimmen."},
+{"t": "KL Einführung", "q": "Was bedeutet Joint Attention?", "a": "Die Fähigkeit, mit anderen einen gemeinsamen Aufmerksamkeitsfokus herzustellen. Nach Tomasello hebt sie den Menschen von anderen Lebewesen ab."},
+{"t": "KL Einführung", "q": "Was ist Entrenchment?", "a": "Verfestigung: Je öfter man etwas tut oder sagt, desto leichter ist es zugänglich – wie ein Trampelpfad."},
+{"t": "KL Einführung", "q": "Was zeigt das Beispiel „Stuhl“ zur Kategorisierung?", "a": "Das Gehirn ordnet auf der Basisebene ein: Fast alle denken „Stuhl“, nicht „Möbel“ oder den Produktnamen."},
+{"t": "KL Einführung", "q": "Was sind Quelldomäne und Zieldomäne bei der Metaphorisierung?", "a": "Eigenschaften der Quelldomäne (z. B. Raum) werden auf die Zieldomäne (z. B. Zeit) übertragen: Lebensweg, der Sommer liegt hinter uns."},
+{"t": "KL Einführung", "q": "Auf welche zwei Arten können wir Zeit versprachlichen?", "a": "Wir stehen still und die Zeit zieht vorbei – oder die Zeit steht still und wir bewegen uns durch sie (Das Leben ist eine Reise)."},
+{"t": "KL Einführung", "q": "Was versteht die kognitive Linguistik unter einer Gestalt?", "a": "Eine sprachliche Struktur als ganzheitliches Paar aus Form und Bedeutung (Begriff aus der Gestaltpsychologie)."},
+{"t": "KL Einführung", "q": "Worin liegt das größte Problem der kognitiven Linguistik?", "a": "Streng genommen dürfte sie keine Kategorien der traditionellen Grammatik verwenden; sie tut es, damit das Gespräch mit anderen Ansätzen möglich bleibt."}
 );
